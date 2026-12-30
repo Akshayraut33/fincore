@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: fincore-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: fincore_identity_db
+      POSTGRES_USER: fincore_user
+      POSTGRES_PASSWORD: fincore_local_password
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - fincore-network
+
+volumes:
+  postgres_data:
+
+networks:
+  fincore-network:
+    driver: bridge
